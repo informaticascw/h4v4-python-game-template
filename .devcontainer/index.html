@@ -1,15 +1,50 @@
-<!DOCTYPE html>
-<!--index.html file for novnc-->
-<!--redirects to vnc.html adding proper settings for novnc-->
+# DID THINGS LIKE THIS 
 
-<html>
+export XDG_RUNTIME_DIR=/tmp/runtime-$USER
+mkdir -p $XDG_RUNTIME_DIR
+chmod 700 $XDG_RUNTIME_DIR
+export DISPLAY=:100
+export SDL_AUDIODRIVER=pulseaudio
 
-<head>
-    <meta http-equiv="refresh" content="0; url=/vnc.html?autoconnect=true&resize=scale">
-</head>
+xpra start :100 --bind-tcp=127.0.0.1:14500
 
-<body>
-    <p>In 0 seconds you will be redirected to /vnc.html?autoconnect=true&resize=scale</p>
-</body>
+python main.py
 
-</html>
+
+# DOING UNTILL STEP 4 MADE PYGAME WORK IN CONTAINER (AUDIO NOT TESTED)
+Your Python application is running, but Pygame is having trouble initializing audio. ALSA is trying to access a physical sound card, which does not exist in Codespaces.
+1. Stop Xpra
+xpra stop :100
+
+
+2. Configure the runtime directory
+export XDG_RUNTIME_DIR=/tmp/runtime-$USER
+mkdir -p $XDG_RUNTIME_DIR
+chmod 700 $XDG_RUNTIME_DIR
+
+
+3. Start Xpra again
+xpra start :100 --bind-tcp=127.0.0.1:14500
+
+
+4. Run Pygame using PulseAudio
+export DISPLAY=:100
+export SDL_AUDIODRIVER=pulseaudio
+
+python main.py
+
+
+5. If audio still fails
+Check whether Xpra has successfully started its PulseAudio server:
+xpra info :100 | grep -i pulse
+
+
+Xpra normally creates its own private PulseAudio server. Applications started outside Xpra may need additional environment settings to connect to it. 
+Xpra Documentation+1
+
+
+Alternatively, if you only want to test the GUI without sound:
+SDL_AUDIODRIVER=dummy DISPLAY=:100 python main.py
+
+
+This should eliminate the ALSA errors, but disables audio output.
