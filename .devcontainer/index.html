@@ -5,6 +5,7 @@ mkdir -p $XDG_RUNTIME_DIR
 chmod 700 $XDG_RUNTIME_DIR
 export DISPLAY=:100
 export SDL_AUDIODRIVER=pulseaudio
+export PULSE_SERVER=unix:/tmp/runtime-codespace/xpra/100/pulse/native
 
 xpra start :100 --bind-tcp=127.0.0.1:14500
 
