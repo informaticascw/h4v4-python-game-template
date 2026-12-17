@@ -2,7 +2,7 @@
 // 	2.96 GB for "image": "mcr.microsoft.com/devcontainers/python:3.13-trixie", + "ghcr.io/devcontainers/features/desktop-lite:latest": {
 //  2.06 GB for 	"image": "mcr.microsoft.com/devcontainers/python:3.13-trixie",
 // ... GB for "image": "mcr.microsoft.com/devcontainers/universal:laters",
-// ... GB for no image
+// 11.57 GB (and quicker startup then trixy) for no image
 {
 	"name": "pygame",
 	// Image to use for the dev container. More info: https://containers.dev/templates
