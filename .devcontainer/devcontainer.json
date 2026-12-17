@@ -1,4 +1,8 @@
 // For format details, see https://aka.ms/devcontainer.json. 
+// 	2.96 GB for "image": "mcr.microsoft.com/devcontainers/python:3.13-trixie", + "ghcr.io/devcontainers/features/desktop-lite:latest": {
+// ... GB for 	"image": "mcr.microsoft.com/devcontainers/python:3.13-trixie",
+// ... GB for "image": "mcr.microsoft.com/devcontainers/universal:laters",
+// ... GB for no image
 {
 	"name": "pygame",
 	// Image to use for the dev container. More info: https://containers.dev/templates
